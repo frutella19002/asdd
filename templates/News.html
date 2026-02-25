@@ -26,8 +26,43 @@
     </p>
 
     <hr>
+
+
+
 {% empty %}
     <p>Новостей нет</p>
 {% endfor %}
+{% if news %}
+    {% for item in news %}
+    <div class="news-item">
+        <h3><a href="/news/{{ item.pk }}/">{{ item.title|censor }}</a></h3>
+
+        <p><small>📅 {{ item.created_at|date:"d.m.Y H:i" }}</small></p>
+
+        <p>{{ item.preview }}</p>
+    </div>
+{% endfor %}
+
+
+
+    {% if is_paginated and page_obj.paginator.num_pages > 1 %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?page=1">1</a>
+                <a href="?page={{ page_obj.previous_page_number }}">← Пред</a>
+            {% endif %}
+
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">След →</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Последняя</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <p>Новостей пока нет. <a href="{% url 'news_create' %}">Создать первую!</a></p>
+{% endif %}
+
 
 {% endblock %}

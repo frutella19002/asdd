@@ -1,0 +1,26 @@
+{% extends 'flatpages/default.html' %}
+
+{% block content %}
+
+<h1>Поиск новостей</h1>
+
+<form method="get">
+
+    {{ filterset.form.as_p }}
+
+    <input type="submit" value="Найти">
+
+</form>
+
+{% for post in filterset.qs %}
+
+    <h3>{{ post.title }}</h3>
+
+{% empty %}
+
+    <p>Новостей не найдено</p>
+
+{% endfor %}
+
+{% endblock %}
+

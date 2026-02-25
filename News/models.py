@@ -1,6 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.db.models import Sum
+from django.urls import reverse
+from django.utils import timezone
+
 
 class Author(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
@@ -18,6 +21,7 @@ class Category(models.Model):
     name = models.CharField(max_length=255, unique=True)
 
 class Post(models.Model):
+    objects = None
     TYPE_CHOICES = [
         ('article', 'Статья'),
         ('news', 'Новость'),
@@ -25,12 +29,15 @@ class Post(models.Model):
 
     author = models.ForeignKey(Author, on_delete=models.CASCADE)
     type = models.CharField(max_length=7, choices=TYPE_CHOICES)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(default=timezone.now)
     categories = models.ManyToManyField(Category, through='PostCategory')
     title = models.CharField(max_length=255)
     text = models.TextField()
     rating = models.IntegerField(default=0)
+    is_article = models.BooleanField(default=False)
 
+    def get_absolute_url(self):
+        return reverse('post_detail', args=[str(self.pk)])
     def like(self):
         self.rating += 1
         self.save()

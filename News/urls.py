@@ -15,11 +15,19 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import path
-
-from .views import news_list, news_detail
+from .views import (NewsList, PostCreateView, PostUpdateView, PostDeleteView, ArticleCreateView, ArticleUpdateView, ArticleDeleteView, PostDetail)
 
 urlpatterns = [
+    path('', NewsList.as_view(), name='news'),
+    path('search/', NewsList.as_view(), name='search'),
 
-    path('', news_list, name='news_list'),
-    path('<int:id>/', news_detail, name='news_detail'),
+    path('create/', PostCreateView.as_view(), name='news_create'),
+    path('<int:pk>/edit/', PostUpdateView.as_view(), name='news_edit'),
+    path('<int:pk>/delete/', PostDeleteView.as_view(), name='news_delete'),
+    path('<int:pk>/', PostDetail.as_view(), name='post_detail'),
+    path('articles/create/', ArticleCreateView.as_view(), name='articles_create'),
+    path('articles/<int:pk>/edit/', ArticleUpdateView.as_view(), name='articles_edit'),
+    path('articles/<int:pk>/delete/', ArticleDeleteView.as_view(), name='articles_delete'),
 ]
+
+
